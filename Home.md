@@ -8,3 +8,4 @@ To overcome these limitations and afford automation a new software was written i
 
 For the protocol for RNA extraction (module RNAextractionMN_Mag_Vet) the set of used labwares and reactive are declared first. Immediately an automatically generated check-list is presented to the human operator (a graphic user interface – from module GUI). After a possible adjustment of the predefined parameters (without any programming) the program go through a few high-level-defined protocol steps of spreading buffers, mixing, washing, incubating, etc. generating a very detailed set of low-level instructions for the physical robot in a script to be imported and visualized in the TECAN Freedom EVOware software. The obtained script is very long but structurally very simple and well commented, which facilitates the visual control of each instruction.
 
+![Modules](https://github.com/qPCR4vir/robotevo/blob/master/EvoScriPy/modules.jpg)
