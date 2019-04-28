@@ -10,9 +10,11 @@ Just create an instance (python object) of the desired protocol, possibly settin
 
 Alternatively run GUI.py to select the protocol, the desired protocol "variant" and change some other minor parameters like number of samples or requeried reagents volume.
 
-To make the avtual pippeting in the real robot, open the generated .esc script in evoware. It will alert you that the check summe have not been set, which in this case just flag the fact that this is a newly generated script you have not run yet. Accept to load it in the evoware script editor. Here you will have very good assistance to visualize the details of each step and a TECANvalidation of the correctness of the script. 
+To make the actual pippeting in the real robot, open the generated .esc script in evoware. It will alert you that the check summe have not been set, which in this case just flags the fact that this is a newly generated script you have not run yet. Accept to load it in the evoware script editor. Here you will have very good assistance to visualize the details of each step and to do a normal, full TECAN validation of the correctness of the script. 
 
-Run it as usually.
+Use the visual worktable map to correctly setup the labware and the detailed comments automatically inserted by RobotEvo in the script or the associated .protocol.txt file to fill the expected initial volume of each reagent.
+
+Run the script as usually.
 
 ## How does it works?
 ## How to modify an existing protocol?
