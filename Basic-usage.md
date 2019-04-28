@@ -18,12 +18,18 @@ Run the script as usually.
 
 ## How does it works?
 Already the creation of the protocol object will run some "boilerplate" code to setup things we need to run the useful part of our protocol. 
-For example it will parse the provided worktable template file (a `.wt` or just a compatible `.esc` evoware file) and will remember (in a sort of `map`) all the labware present in the worktable, including its unique name, the type and location.
+
+For example it will parse the provided worktable template file (a `.wt` or just a compatible `.esc` evoware file) and will remember (in a sort of `map`) all the labware present in the worktable, including its unique name, type and location.
+
 It will also initialize some other characteristics of the used robot (not present in the worktable file) like number of tips in the LiHa, etc. 
+
 Additionally it will set the desired EvoMode: what kind of output we want to produce - normally an evoware script (which will include again all the information for the worktable), but also a human readable protocol, etc.
+
 By running `.Run()` we "create" all the reagents defined there, including location in the worktable, volume, etc, making possible for the "internal iRobot" to model or track the content of each well, and to detect (and report) some potential errors in the protocol.
+
 If at this point the protocol include a call to `.cehcklist()` and a GUI was previosly created a new GUI will be automatically generated to show all the details of the defined reagents making possible to change some properties without modifying programmatically the protocol. `.cehcklist()` will be ignored if no GUI is in use. 
-A typical protocol will use the high level instructions inherited from `protocol_steps`, like `transfer`, `spread`, `with tips`, etc., to express the "physical" protocol. This instructions are in turn internally implemented using lower level instructions like aspire, get tips. etc. 
-Each of this low level intructions will interact with the selected EvoMode to check errors and change the state of the modeled iRobot, including the volume in each well and tip and to generat the corresponding instruction in the evoware script.
+
+A typical protocol will use the high level instructions inherited from `protocol_steps`, like `transfer`, `spread`, `with tips`, etc., to express the "physical" protocol. This instructions are in turn internally implemented using lower level instructions like `aspire`, `get tips`. etc. 
+Each of this low level intructions will interact with the selected EvoMode to check errors and change the state of the modeled `iRobot`, including the volume in each well and tip, and to generate the corresponding instructions in the evoware script.
 ## How to modify an existing protocol?
 ## Now to write a new protocol?
