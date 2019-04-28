@@ -19,7 +19,7 @@ Run the script as usually.
 ## How does it works?
 Already the creation of the protocol object will run some "boilerplate" code to setup things we need to run the useful part of our protocol. 
 
-For example it will parse the provided worktable template file (a `.wt` or just a compatible `.esc` evoware file) and will remember (in a sort of `map`) all the labware present in the worktable, including its unique name, type and location.
+For example it will parse the provided worktable template file (a `.ewt` or just a compatible `.esc` evoware file) and will remember (in a sort of `map`) all the labware present in the worktable, including its unique name, type and location.
 
 It will also initialize some other characteristics of the used robot (not present in the worktable file) like number of tips in the LiHa, etc. 
 
