@@ -23,6 +23,7 @@ The same volume will be wasted from each well. If no `volume` is indicated then 
 It uses an special liquid class that aspirate from a side to avoid a pellet
 expected to be in the opposite side. 
 The user must specify an equivalent class (or we need to introduce a
-kind of `Protocol.def_Waste_liqClass`?)
+kind of `Protocol.def_Waste_liqClass`?). Aspirate and waste repeatedly with allowed volume until only an small rest are in wells and then change the LC
+        to one without liquid detection - liquid level trace. This avoid collision with the button of the well.
 
 Warning: modify the selection of wells in both source and target labware
