@@ -4,7 +4,7 @@
 
     from_labware_region : Lab.Labware              = None,
                           using_liquid_class  : str                      = None,
-                          volume              : float                    = None,     # todo accept a list ??
+                          volume              : float                    = None,   
                           to_waste_labware    : Lab.Labware.CuvetteType  = None,
                           optimize            : bool                     = True):
 
