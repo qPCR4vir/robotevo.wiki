@@ -1,3 +1,6 @@
+ - [`Protocol.transfer()`](https://github.com/qPCR4vir/robotevo/wiki/Protocol-steps-%28principal-API%29/_edit#protocoltransfer)
+ - [`Protocol.waste()`](https://github.com/qPCR4vir/robotevo/wiki/Protocol-steps-%28principal-API%29/_edit#protocolwaste)
+ - [`with Protocol.tips()`](https://github.com/qPCR4vir/robotevo/wiki/Protocol-steps-%28principal-API%29/_edit#with-protocoltips)
 ### `Protocol.transfer()`
 
    
@@ -75,3 +78,25 @@ The user must specify an equivalent class (or we need to introduce a
 kind of `Protocol.def_Waste_liqClass`?). Aspirate and waste repeatedly with allowed volume until only an small rest are in wells and then change the LC to one without liquid detection - liquid level trace (this rest depends on the well geometry).  This avoid collision with the button of the well.
 
 Warning: modify the selection of wells in both source and target labware
+
+### `with Protocol.tips()`
+
+    @contextmanager
+    def tips(self,  tipsMask    = None, tip_type     = None,
+                    reuse       = None, drop         = None,
+                    preserve    = None, usePreserved = None,  selected_samples   = None,
+                    allow_air   = None, drop_first   = False, drop_last          = False   ):
+        '''
+
+        :param tipsMask     :
+        :param reuse        : Reuse the tips or drop it and take new BEFORE each individual action
+        :param drop         : Drops the tips AFTER each individual action,
+                              like after one aspiration and spread of the reactive into various target
+        :param preserve     : puts the tip back into a free place in some rackt of the same type
+        :param usePreserved : pick the tips from the preserved
+        :param selected_samples:
+        :param allow_air    :
+        :param drop_first   : Reuse the tips or drop it and take new once BEFORE the whole action
+        :param drop_last    : Drops the tips at THE END of the whole action
+        :return:
+        '''
