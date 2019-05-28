@@ -1,7 +1,7 @@
+ - [`Protocol.spread()`](https://github.com/qPCR4vir/robotevo/wiki/Protocol-steps-(principal-API)#protocolspread)
  - [`Protocol.transfer()`](https://github.com/qPCR4vir/robotevo/wiki/Protocol-steps-%28principal-API%29#protocoltransfer)
  - [`Protocol.waste()`](https://github.com/qPCR4vir/robotevo/wiki/Protocol-steps-%28principal-API%29#protocolwaste)
  - [`with Protocol.tips()`](https://github.com/qPCR4vir/robotevo/wiki/Protocol-steps-%28principal-API%29#with-protocoltips)
- - [`Protocol.spread()`](https://github.com/qPCR4vir/robotevo/wiki/Protocol-steps-%28principal-API%29#with-protocoltips)
     
 ### Protocol.spread()
 
