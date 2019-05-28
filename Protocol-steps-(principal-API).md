@@ -39,6 +39,8 @@ The same volume will be transfer to each well. It will be dispensed in only one 
         into the current tips
         If the liquid classes (LC) to be used are not explicitly passed the default LC of the reagent
         will be used. The generated .esc and .gwl can also be used to check this.
+        
+A human readable comment will be automatically added to the script with the details of this operation.
 
         :param NumSamples       : Priorized   !!!! If true reset the selection
         :param reagent          : Reagent to spread
@@ -85,6 +87,8 @@ The same volume will be transfer from each well. It will be aspirated/dispensed 
 If the liquid classes (LC) to be used are not explicitly passed the default LC in the first well of the current
         pipetting step will be used. The generated .esc and .gwl can also be used to check this.
 
+A human readable comment will be automatically added to the script with the details of this operation.
+
 Warning: modify the selection of wells in both source and target labware to reflect the wells actually used
 
 
@@ -122,6 +126,8 @@ It uses an special liquid class that aspirate from a side to avoid a pellet
 expected to be in the opposite side. 
 The user must specify an equivalent class (or we need to introduce a
 kind of `Protocol.def_Waste_liqClass`?). Aspirate and waste repeatedly with allowed volume until only an small rest are in wells and then change the LC to one without liquid detection - liquid level trace (this rest depends on the well geometry).  This avoid collision with the button of the well.
+
+A human readable comment will be automatically added to the script with the details of this operation.
 
 Warning: modify the selection of wells in both source and target labware
 
