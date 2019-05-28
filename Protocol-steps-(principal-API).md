@@ -1,6 +1,52 @@
  - [`Protocol.transfer()`](https://github.com/qPCR4vir/robotevo/wiki/Protocol-steps-%28principal-API%29#protocoltransfer)
  - [`Protocol.waste()`](https://github.com/qPCR4vir/robotevo/wiki/Protocol-steps-%28principal-API%29#protocolwaste)
  - [`with Protocol.tips()`](https://github.com/qPCR4vir/robotevo/wiki/Protocol-steps-%28principal-API%29#with-protocoltips)
+ - [`Protocol.spread()`](https://github.com/qPCR4vir/robotevo/wiki/Protocol-steps-%28principal-API%29#with-protocoltips)
+    
+### Protocol.spread()
+
+    def spread(self,
+               volume            : float        = None,
+               reagent           : Rtv.Reagent  = None,
+               to_labware_region : Lab.Labware  = None,
+               optimize          : bool         = True,
+               NumSamples        : int          = None,
+               using_liquid_class: (str, tuple) = None,
+               TIP_MASK          : int          = None,
+               num_tips          : int          = None):
+  
+To spread a reagent into some wells.
+        This is a high level function with works with the concept of "reagent". This a a concept introduced by
+        RobotEvo that don't exist in EVOware and other similar software. It encapsulated the name, wells occupied by
+        each of the aliquots of the reagent, the volume corresponding to one sample (if any) and the current volume
+        in each aliquot. This function can use multiple of those aliquots to spread the reagent to the target
+        wells using multiple tips (the maximum will be used if `num_tips` is not set).
+        
+By default a number of wells equal to the number of samples set in the protocol will be auto selected in the
+        target labware `to_labware_region`, but this selection can be set explicitly (setting `well.selFlag=True`, 
+        for example by calling `to_labware_region.selectOnly(self, sel_idx_list)`). If `NumSamples` is set
+        it will rewrite (reset) the selected wells in the target `to_labware_region`.
+        
+ Please, carefully indicate whether to use "parallel optimization" in the pipetting order 
+        by setting `optimize`. (very important unless you are using a full column
+        pipetting arm). Check that the created script don't have conflicts in
+        the order of the samples and the "geometry" of the labware areas (selection of wells)
+        during each pipetting step. This is ease to "see" in the EVOware visual script editor. The generated
+        .protocol.txt can also be used to check this. RobotEvo will detect
+        some errors, but currently not all, assuming the areas are relatively "regular".
+
+The same volume will be transfer to each well. It will be dispensed in only one pass: muss fit
+        into the current tips
+        If the liquid classes (LC) to be used are not explicitly passed the default LC of the reagent
+        will be used. The generated .esc and .gwl can also be used to check this.
+
+        :param NumSamples       : Priorized   !!!! If true reset the selection
+        :param reagent          : Reagent to spread
+        :param to_labware_region: Labware in which the destine well are selected
+        :param volume           : if not, volume is set from the default of the source reactive
+        :param optimize         : minimize zigzag of multi pipetting
+        :param num_tips         : the number of tips to be used in each cycle of pipetting = all
+
 ### `Protocol.transfer()`
 
    
