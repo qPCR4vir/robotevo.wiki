@@ -1,7 +1,7 @@
  - [`Protocol.spread(reagent, to_labware_region)`](https://github.com/qPCR4vir/robotevo/wiki/Protocol-steps-(principal-API)#protocolspread)
- - [`Protocol.transfer()`](https://github.com/qPCR4vir/robotevo/wiki/Protocol-steps-%28principal-API%29#protocoltransfer)
- - [`Protocol.waste()`](https://github.com/qPCR4vir/robotevo/wiki/Protocol-steps-%28principal-API%29#protocolwaste)
- - [`with Protocol.tips()`](https://github.com/qPCR4vir/robotevo/wiki/Protocol-steps-%28principal-API%29#with-protocoltips)
+ - [`Protocol.transfer(from_labware_region, to_labware_region)`](https://github.com/qPCR4vir/robotevo/wiki/Protocol-steps-%28principal-API%29#protocoltransfer)
+ - [`Protocol.waste(from_labware_region)`](https://github.com/qPCR4vir/robotevo/wiki/Protocol-steps-%28principal-API%29#protocolwaste)
+ - [`with Protocol.tips(tip_type)`](https://github.com/qPCR4vir/robotevo/wiki/Protocol-steps-%28principal-API%29#with-protocoltips)
     
 ### Protocol.spread(reagent, to_labware_region)
 
@@ -49,7 +49,7 @@ A human readable comment will be automatically added to the script with the deta
         :param optimize         : minimize zigzag of multi pipetting
         :param num_tips         : the number of tips to be used in each cycle of pipetting = all
 
-### `Protocol.transfer()`
+### `Protocol.transfer(from_labware_region, to_labware_region)`
 
    
     def transfer(self,
@@ -102,7 +102,7 @@ Warning: modify the selection of wells in both source and target labware to refl
         :return:
 
 
-### `Protocol.waste()`
+### `Protocol.waste(from_labware_region)`
 
     Protocol.waste(from_labware_region : Lab.Labware              = None,
                    using_liquid_class  : str                      = None,
@@ -131,7 +131,7 @@ A human readable comment will be automatically added to the script with the deta
 
 Warning: modify the selection of wells in both source and target labware
 
-### `with Protocol.tips()`
+### `with Protocol.tips(tip_type)`
 
     @contextmanager
     def tips(self,  tipsMask    = None, tip_type     = None,
