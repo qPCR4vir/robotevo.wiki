@@ -49,8 +49,23 @@ A human readable comment will be automatically added to the script with the deta
         :param optimize         : minimize zigzag of multi pipetting
         :param num_tips         : the number of tips to be used in each cycle of pipetting = all
 
-### `Protocol.transfer(from_labware_region, to_labware_region)`
+### Protocol.makePreMix(preMix)
+ 
+    def makePreMix(self,  preMix        : Rtv.preMix,
+                          NumSamples    : int       = None,
+                          force_replies : bool      = False):
+ 
+ A preMix is just that: a premix of reagents (aka - components)
+        which have been already defined to add some vol per sample.
+ Uses one new tip per component.
+ It calculates and checks self the minimum and maximum number of replica of the resulting preMix
 
+        :param preMix    : what to make, a predefined preMix
+        :param NumSamples:
+        :param force_replies: use all the preMix predefined replicas
+        :return:
+ 
+### Protocol.transfer(from_labware_region, to_labware_region)
    
     def transfer(self,
                  from_labware_region: Lab.Labware,
@@ -102,7 +117,7 @@ Warning: modify the selection of wells in both source and target labware to refl
         :return:
 
 
-### `Protocol.waste(from_labware_region)`
+### Protocol.waste(from_labware_region)
 
     Protocol.waste(from_labware_region : Lab.Labware              = None,
                    using_liquid_class  : str                      = None,
@@ -131,7 +146,7 @@ A human readable comment will be automatically added to the script with the deta
 
 Warning: modify the selection of wells in both source and target labware
 
-### `with Protocol.tips(tip_type)`
+### with Protocol.tips(tip_type)
 
     @contextmanager
     def tips(self,  tipsMask    = None, tip_type     = None,
