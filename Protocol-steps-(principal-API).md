@@ -168,3 +168,12 @@ Warning: modify the selection of wells in both source and target labware
         :param drop_last    : Drops the tips at THE END of the whole action
         :return:
         '''
+
+### Protocol.go_first_pos(first_tip)
+
+    def go_first_pos(self, first_tip: (int, str) = None):
+ 
+ Optionally set the `Protocol.firstTip`, a position in rack, like 42 or 'B06' (optionally including the rack self referenced with a number, like '2-B06', were 2 will be the second rack in the wortable series of default tip type). Currently, for a more precise set, use directly:
+
+        Itr.set_DITI_Counter2(labware=rack, posInRack=firstTip).exec()
+ 
