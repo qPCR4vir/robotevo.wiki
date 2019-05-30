@@ -1,25 +1,27 @@
-# Protocol steps
+## Protocol steps
  - [`Protocol.spread(reagent, to_labware_region)`](https://github.com/qPCR4vir/robotevo/wiki/Protocol-steps-(principal-API)#protocolspread)
  - [`Protocol.makePreMix(preMix)`](https://github.com/qPCR4vir/robotevo/wiki/Protocol-steps-(principal-API)#protocolmakepremixpremix)
  - [`Protocol.transfer(from_labware_region, to_labware_region)`](https://github.com/qPCR4vir/robotevo/wiki/Protocol-steps-%28principal-API%29#protocoltransfer)
  - [`Protocol.waste(from_labware_region)`](https://github.com/qPCR4vir/robotevo/wiki/Protocol-steps-%28principal-API%29#protocolwaste)
  - [`with Protocol.tips(tip_type)`](https://github.com/qPCR4vir/robotevo/wiki/Protocol-steps-%28principal-API%29#with-protocoltips)
  - [`Protocol.go_first_pos(first_tip)`](https://github.com/qPCR4vir/robotevo/wiki/Protocol-steps-(principal-API)#protocolgo_first_posfirst_tip)
-# Worktable and labwares    
+## Worktable and labwares    
  - Worktable
  - Worktable.Location
- - Labware
  - Labware.Type
- + Specialized types:
-    ++ DiTiRackType
-    ++ CuvetteType 
+   + Specialized types:
+     + DiTiRackType
+     + CuvetteType 
  - Labware.Type.Series
- + Specialized labwares:
-   ++ DitiRack
-   ++ Cuvette
-# Reagents
+ - Labware
+   + Specialized labwares:
+     + DitiRack
+     + Cuvette
+## Reagents
  - Reagent
  - preMix
+------------------------
+# Protocol steps
 ### Protocol.spread(reagent, to_labware_region)
 
     def spread(self,
