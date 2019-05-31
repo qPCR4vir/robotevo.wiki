@@ -10,6 +10,9 @@
  - [`Protocol.getTips(TIP_MASK, tip_type, selected_samples)`](https://github.com/qPCR4vir/robotevo/wiki/Protocol-steps-(principal-API)#protocolgettipstip_mask-tip_type-selected_samples)
  - [`Protocol.dropTips(TIP_MASK)`](https://github.com/qPCR4vir/robotevo/wiki/Protocol-steps-(principal-API)#protocoldroptipstip_mask)
  - [`Protocol.go_first_pos(first_tip)`](https://github.com/qPCR4vir/robotevo/wiki/Protocol-steps-(principal-API)#protocolgo_first_posfirst_tip)
+ - [`Protocol.check_reagents_levels()`](https://github.com/qPCR4vir/robotevo/wiki/Protocol-steps-(principal-API)#protocolgo_first_posfirst_tip)
+ - [`Protocol.check_reagent_level(reagent, LiqClass)`](https://github.com/qPCR4vir/robotevo/wiki/Protocol-steps-(principal-API)#protocolgo_first_posfirst_tip)
+
 ### [Low level functions:](https://github.com/qPCR4vir/robotevo/wiki/Protocol-steps-(principal-API)#low-level-functions-1)
 - `Protocol._dispensemultiwells(tips, labware)`
 - `Protocol._aspirate_multi_tips(reagent, tips, vol)`
@@ -244,7 +247,24 @@ It will decide to really drop the tips or to put it back in some DiTi rack
  Optionally set the `Protocol.firstTip`, a position in rack, like 42 or 'B06' (optionally including the rack self referenced with a number, like '2-B06', were 2 will be the second rack in the wortable series of default tip type). Currently, for a more precise set, use directly:
 
         Itr.set_DITI_Counter2(labware=rack, posInRack=firstTip).exec()
- 
+
+### Protocol.check_reagents_levels()
+
+    def check_reagents_levels(self):
+
+Will emit a liquid level detection on every well occupied by all the reagents defined so fort. Will be executed at the end of `self.CheckList()` but only if `self.check_initial_liquid_level` is `True`
+
+### Protocol.check_reagent_level(reagent, LiqClass):
+
+    def check_reagent_level(self, reagent, LiqClass=None):
+
+Select all possible replica of the given reagent and detect the liquid level,
+        contrasting it with the current (expected) volumen in EACH well.
+Use the given liquid class or the reagent default.
+
+        :param reagent:
+        :param LiqClass:
+
 ### Low level functions:
 #### Protocol._aspirate_multi_tips(reagent, tips, vol)
  
