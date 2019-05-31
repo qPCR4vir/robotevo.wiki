@@ -4,7 +4,7 @@
  - [`Protocol.makePreMix(preMix)`](https://github.com/qPCR4vir/robotevo/wiki/Protocol-steps-(principal-API)#protocolmakepremixpremix)
  - [`Protocol.transfer(from_labware_region, to_labware_region)`](https://github.com/qPCR4vir/robotevo/wiki/Protocol-steps-(principal-API)#protocoltransferfrom_labware_region-to_labware_region)
  - [`Protocol.mix(in_labware_region, using_liquid_class, volume)`](https://github.com/qPCR4vir/robotevo/wiki/Protocol-steps-(principal-API)#protocolmixin_labware_region-using_liquid_class-volume)
- - [`Protocol.mix_reagent(reagent, cycles, vol_perc)`](https://github.com/qPCR4vir/robotevo/wiki/Protocol-steps-(principal-API)#protocolwastefrom_labware_region)
+ - [`Protocol.mix_reagent(reagent, cycles, vol_perc)`](https://github.com/qPCR4vir/robotevo/wiki/Protocol-steps-(principal-API)#protocolmix_reagentreagent-cycles-vol_perc)
  - [`Protocol.waste(from_labware_region)`](https://github.com/qPCR4vir/robotevo/wiki/Protocol-steps-(principal-API)#protocolwastefrom_labware_region)
  - [`with Protocol.tips(tip_type)`](https://github.com/qPCR4vir/robotevo/wiki/Protocol-steps-(principal-API)#with-protocoltipstip_type)
  - [`Protocol.go_first_pos(first_tip)`](https://github.com/qPCR4vir/robotevo/wiki/Protocol-steps-(principal-API)#protocolgo_first_posfirst_tip)
