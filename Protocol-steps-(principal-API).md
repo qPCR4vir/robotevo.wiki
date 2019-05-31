@@ -7,6 +7,7 @@
  - [`Protocol.mix_reagent(reagent, cycles, vol_perc)`](https://github.com/qPCR4vir/robotevo/wiki/Protocol-steps-(principal-API)#protocolmix_reagentreagent-cycles-vol_perc)
  - [`Protocol.waste(from_labware_region)`](https://github.com/qPCR4vir/robotevo/wiki/Protocol-steps-(principal-API)#protocolwastefrom_labware_region)
  - [`with Protocol.tips(tip_type)`](https://github.com/qPCR4vir/robotevo/wiki/Protocol-steps-(principal-API)#with-protocoltipstip_type)
+ - [`Protocol.getTips(TIP_MASK, tip_type, selected_samples)`](https://github.com/qPCR4vir/robotevo/wiki/Protocol-steps-(principal-API)#protocolgo_first_posfirst_tip)
  - [`Protocol.go_first_pos(first_tip)`](https://github.com/qPCR4vir/robotevo/wiki/Protocol-steps-(principal-API)#protocolgo_first_posfirst_tip)
 ### [Low level functions:](https://github.com/qPCR4vir/robotevo/wiki/Protocol-steps-(principal-API)#low-level-functions-1)
 - `Protocol._dispensemultiwells(tips, labware)`
@@ -218,6 +219,14 @@ Warning: modify the selection of wells in both source and target labware
         :param drop_last    : Drops the tips at THE END of the whole action
         :return:
         '''
+### Protocol.getTips(TIP_MASK, tip_type, selected_samples) 
+    def getTips(self, TIP_MASK         = -1, 
+                      tip_type         = None, 
+                      selected_samples = None ):  # todo TIP_MASK=None
+It will decide to get new tips or to pick back the preserved tips for the selected samples
+        :param TIP_MASK: 
+        :param tip_type: 
+        :param selected_samples: 
 
 ### Protocol.go_first_pos(first_tip)
 
