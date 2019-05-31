@@ -3,6 +3,7 @@
  - [`Protocol.spread(reagent, to_labware_region)`](https://github.com/qPCR4vir/robotevo/wiki/Protocol-steps-(principal-API)#protocolspreadreagent-to_labware_region)
  - [`Protocol.makePreMix(preMix)`](https://github.com/qPCR4vir/robotevo/wiki/Protocol-steps-(principal-API)#protocolmakepremixpremix)
  - [`Protocol.transfer(from_labware_region, to_labware_region)`](https://github.com/qPCR4vir/robotevo/wiki/Protocol-steps-(principal-API)#protocoltransferfrom_labware_region-to_labware_region)
+ - [`Protocol.mix(in_labware_region, using_liquid_class, volume)`](https://github.com/qPCR4vir/robotevo/wiki/Protocol-steps-(principal-API)#protocolwastefrom_labware_region)
  - [`Protocol.waste(from_labware_region)`](https://github.com/qPCR4vir/robotevo/wiki/Protocol-steps-(principal-API)#protocolwastefrom_labware_region)
  - [`with Protocol.tips(tip_type)`](https://github.com/qPCR4vir/robotevo/wiki/Protocol-steps-(principal-API)#with-protocoltipstip_type)
  - [`Protocol.go_first_pos(first_tip)`](https://github.com/qPCR4vir/robotevo/wiki/Protocol-steps-(principal-API)#protocolgo_first_posfirst_tip)
@@ -140,6 +141,18 @@ Warning: modify the selection of wells in both source and target labware to refl
         :param NumSamples           : Prioritized. If used reset the well selection
         :return:
 
+### Protocol.mix(in_labware_region, using_liquid_class, volume)
+    def mix(self,  in_labware_region  : Lab.Labware, 
+                   using_liquid_class : str        = None, 
+                   volume             : float      = None, 
+                   optimize           : bool       = True):
+
+Mix the reagents in each of the wells selected `in_labware_region`, `using_liquid_class` and `volume`
+
+        :param in_labware_region:
+        :param using_liquid_class:
+        :param volume:
+        :param optimize:
 
 ### Protocol.waste(from_labware_region)
 
