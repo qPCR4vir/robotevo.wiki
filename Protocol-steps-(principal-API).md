@@ -4,6 +4,7 @@
  - [`Protocol.makePreMix(preMix)`](https://github.com/qPCR4vir/robotevo/wiki/Protocol-steps-(principal-API)#protocolmakepremixpremix)
  - [`Protocol.transfer(from_labware_region, to_labware_region)`](https://github.com/qPCR4vir/robotevo/wiki/Protocol-steps-(principal-API)#protocoltransferfrom_labware_region-to_labware_region)
  - [`Protocol.mix(in_labware_region, using_liquid_class, volume)`](https://github.com/qPCR4vir/robotevo/wiki/Protocol-steps-(principal-API)#protocolmixin_labware_region-using_liquid_class-volume)
+ - [`Protocol.mix_reagent(reagent, cycles, vol_perc)`](https://github.com/qPCR4vir/robotevo/wiki/Protocol-steps-(principal-API)#protocolwastefrom_labware_region)
  - [`Protocol.waste(from_labware_region)`](https://github.com/qPCR4vir/robotevo/wiki/Protocol-steps-(principal-API)#protocolwastefrom_labware_region)
  - [`with Protocol.tips(tip_type)`](https://github.com/qPCR4vir/robotevo/wiki/Protocol-steps-(principal-API)#with-protocoltipstip_type)
  - [`Protocol.go_first_pos(first_tip)`](https://github.com/qPCR4vir/robotevo/wiki/Protocol-steps-(principal-API)#protocolgo_first_posfirst_tip)
@@ -153,6 +154,19 @@ Mix the reagents in each of the wells selected `in_labware_region`, `using_liqui
         :param using_liquid_class:
         :param volume:
         :param optimize:
+
+### Protocol.mix_reagent(reagent, cycles, vol_perc)  
+    def mix_reagent(self,   reagent   : Rtv.Reagent,
+                            LiqClass  : str  = None,
+                            cycles    : int  = 3,
+                            maxTips   : int  = 1,
+                            vol_perc  : int  = 90   ):
+Select all possible replica of the given reagent and mix using the given % of the current volume in EACH well or the maximum volume for the tip. Use the given "liquid class" or the reagent default.
+        :param reagent:
+        :param LiqClass:
+        :param cycles:
+        :param maxTips:
+        :param vol_perc:  % of the current vol in EACH well to mix
 
 ### Protocol.waste(from_labware_region)
 
