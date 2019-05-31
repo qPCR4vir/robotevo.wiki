@@ -9,6 +9,7 @@
 ### [Low level functions:](https://github.com/qPCR4vir/robotevo/wiki/Protocol-steps-(principal-API)#low-level-functions-1)
 - `Protocol._dispensemultiwells(tips, labware)`
 - `Protocol._aspirate_multi_tips(reagent, tips, vol)`
+- `Protocol._multidispense_in_replicas(reagent, [vol])`
 ## Worktable and labwares    
  - Worktable
  - Worktable.Location
@@ -227,3 +228,9 @@ Intermediate-level function. One dispense from multiple tips in multiple wells w
         :param liq_class:
         :param labware:
         :param vol:
+
+#### Protocol._multidispense_in_replicas(reagent, [vol])
+    def _multidispense_in_replicas(self, tip     : int, 
+                                        reagent : Rtv.Reagent, 
+                                        vol     : list         ) :
+Multi-dispense of the content of ONE tip into the reagent replicas
