@@ -7,6 +7,7 @@
  - [`Protocol.mix_reagent(reagent, cycles, vol_perc)`](https://github.com/qPCR4vir/robotevo/wiki/Protocol-steps-(principal-API)#protocolmix_reagentreagent-cycles-vol_perc)
  - [`Protocol.waste(from_labware_region)`](https://github.com/qPCR4vir/robotevo/wiki/Protocol-steps-(principal-API)#protocolwastefrom_labware_region)
  - [`with Protocol.tips(tip_type)`](https://github.com/qPCR4vir/robotevo/wiki/Protocol-steps-(principal-API)#with-protocoltipstip_type)
+ - [`Protocol.dropTips(TIP_MASK)`](https://github.com/qPCR4vir/robotevo/wiki/Protocol-steps-(principal-API)#protocolgettipstip_mask-tip_type-selected_samples)
  - [`Protocol.getTips(TIP_MASK, tip_type, selected_samples)`](https://github.com/qPCR4vir/robotevo/wiki/Protocol-steps-(principal-API)#protocolgettipstip_mask-tip_type-selected_samples)
  - [`Protocol.go_first_pos(first_tip)`](https://github.com/qPCR4vir/robotevo/wiki/Protocol-steps-(principal-API)#protocolgo_first_posfirst_tip)
 ### [Low level functions:](https://github.com/qPCR4vir/robotevo/wiki/Protocol-steps-(principal-API)#low-level-functions-1)
@@ -227,6 +228,13 @@ It will decide to get new tips or to pick back the preserved tips for the select
         :param TIP_MASK: 
         :param tip_type: 
         :param selected_samples: 
+
+### Protocol.dropTips(TIP_MASK)
+    def dropTips(self, TIP_MASK=-1):
+
+It will decide to really drop the tips or to put it back in some DiTi rack
+
+        :param TIP_MASK:
 
 ### Protocol.go_first_pos(first_tip)
 
