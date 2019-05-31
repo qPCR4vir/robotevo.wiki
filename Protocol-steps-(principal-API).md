@@ -8,7 +8,7 @@
  - [`Protocol.go_first_pos(first_tip)`](https://github.com/qPCR4vir/robotevo/wiki/Protocol-steps-(principal-API)#protocolgo_first_posfirst_tip)
 ### Low level functions:
 - `Protocol._dispensemultiwells(tips, labware)`
-- `Protocol._dispensemultiwells(tips, labware)`
+- `Protocol._aspirate_multi_tips(reagent, tips, vol)`
 ## Worktable and labwares    
  - Worktable
  - Worktable.Location
@@ -200,6 +200,23 @@ Warning: modify the selection of wells in both source and target labware
         Itr.set_DITI_Counter2(labware=rack, posInRack=firstTip).exec()
  
 ### Low level functions:
+#### Protocol._aspirate_multi_tips(reagent, tips, vol)
+ 
+    def _aspirate_multi_tips(self, reagent  : Rtv.Reagent,
+                                   tips     : int           = None,
+                                   vol      : (float, list) = None,
+                                   LiqClass : str           = None):
+
+Intermediate-level function. Aspirate with multiple tips from multiple wells with different volume.
+        Example: you want to aspirate 8 different volume of a reagent into 8 tips, but the reagent
+        have only 3 replicas (only 3 wells contain the reagent). This call will generate the instructions to
+        fill the tips 3 by 3 with the correct volume. Assumes the tips are mounted in the current arm.
+
+        :param tips     : number of tips beginning from #1 to use
+        :param reagent  : reagent to aspirate, with some number of wells in use
+        :param vol:
+        :param LiqClass:
+
 #### Protocol._dispensemultiwells(tips, labware)
 
      def _dispensemultiwells(self, tips : int, liq_class, labware : Lab.Labware, vol : (float, list)):
