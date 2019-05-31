@@ -1,10 +1,14 @@
 ## Protocol steps
+### Pincipal API:
  - [`Protocol.spread(reagent, to_labware_region)`](https://github.com/qPCR4vir/robotevo/wiki/Protocol-steps-(principal-API)#protocolspread)
  - [`Protocol.makePreMix(preMix)`](https://github.com/qPCR4vir/robotevo/wiki/Protocol-steps-(principal-API)#protocolmakepremixpremix)
  - [`Protocol.transfer(from_labware_region, to_labware_region)`](https://github.com/qPCR4vir/robotevo/wiki/Protocol-steps-%28principal-API%29#protocoltransfer)
  - [`Protocol.waste(from_labware_region)`](https://github.com/qPCR4vir/robotevo/wiki/Protocol-steps-%28principal-API%29#protocolwaste)
  - [`with Protocol.tips(tip_type)`](https://github.com/qPCR4vir/robotevo/wiki/Protocol-steps-%28principal-API%29#with-protocoltips)
  - [`Protocol.go_first_pos(first_tip)`](https://github.com/qPCR4vir/robotevo/wiki/Protocol-steps-(principal-API)#protocolgo_first_posfirst_tip)
+### Low level functions:
+- `Protocol._dispensemultiwells(tips, labware)`
+- `Protocol._dispensemultiwells(tips, labware)`
 ## Worktable and labwares    
  - Worktable
  - Worktable.Location
@@ -195,3 +199,14 @@ Warning: modify the selection of wells in both source and target labware
 
         Itr.set_DITI_Counter2(labware=rack, posInRack=firstTip).exec()
  
+### Low level functions:
+#### Protocol._dispensemultiwells(tips, labware)
+
+     def _dispensemultiwells(self, tips : int, liq_class, labware : Lab.Labware, vol : (float, list)):
+
+Intermediate-level function. One dispense from multiple tips in multiple wells with different volume
+
+        :param tips: number of tips to use                   
+        :param liq_class:
+        :param labware:
+        :param vol:
