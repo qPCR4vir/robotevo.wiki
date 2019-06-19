@@ -249,13 +249,13 @@ we will have:
     if __name__ == "__main__":
         p = Prefill_plate_in_Evo200(NumOfSamples    = 4,
                                     run_name        = "_4s_mix_1_2")
-    
-        # \EvoScripts\scripts\temp/VakuumExtraktion_RL_96_str.esc
-        # \EvoScripts\scripts\temp/Ko_Platte_17_11_2011.esc
-    
         p.use_version('No version')
-        # p.go_first_pos('A01')
         p.Run()
 
 we will have:
 ![](https://github.com/qPCR4vir/robotevo/blob/master/docs/demo2mix-list-1.png)
+![](https://github.com/qPCR4vir/robotevo/blob/master/docs/demo2mix-list-2.png)
+![](https://github.com/qPCR4vir/robotevo/blob/master/docs/demo2mix-list-3.png)
+![](https://github.com/qPCR4vir/robotevo/blob/master/docs/demo2mix-list-4.png)
+![](https://github.com/qPCR4vir/robotevo/blob/master/docs/demo2mix-list-5.png)
+![](https://github.com/qPCR4vir/robotevo/blob/master/docs/demo2mix-list-6.png)
