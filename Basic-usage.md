@@ -1,5 +1,6 @@
 - How to run an existing protocol?
 - How does it works?
+- A Hello World! example.
 - How to modify an existing protocol?
 - Now to write a new protocol?
 
@@ -31,5 +32,37 @@ If at this point the protocol include a call to `.cehcklist()` and a GUI was pre
 
 A typical protocol will use the high level instructions inherited from `protocol_steps`, like `transfer`, `spread`, `with tips`, etc., to express the "physical" protocol. This instructions are in turn internally implemented using lower level instructions like `aspire`, `get tips`. etc. 
 Each of this low level intructions will interact with the selected EvoMode to check errors and change the state of the modeled `iRobot`, including the volume in each well and tip, and to generate the corresponding instructions in the evoware script.
+
+## A Hello World! example.
+By running the script:
+
+    from EvoScriPy.protocol_steps import Protocol
+    import EvoScriPy.Instructions as Itr
+
+    class HelloWorld(Protocol):
+
+        name = "Hello World"
+
+        def __init__(self, GUI = None):
+            Protocol.__init__(self,
+                              GUI                           = GUI,
+                              output_filename               = '../current/tests/hello_world',
+                              worktable_template_filename   = '../EvoScripts/wt_templates/Prefill_VEW1_ElutB_and_VEW2.ewt')
+
+        def Run(self):
+            self.check_list()
+            Itr.userPrompt("Hello World!").exec()
+            self.done()
+
+
+    if __name__ == "__main__":
+        HelloWorld().Run()
+
+we will have:
+![](https://github.com/qPCR4vir/robotevo/blob/master/docs/HelloW.png)
+
+## How to modify an existing protocol?
+## Now to write a new protocol?
+
 ## How to modify an existing protocol?
 ## Now to write a new protocol?
