@@ -22,13 +22,13 @@ To create a new protocol class, it may help to first understand the intended flo
  obtained Protocol.Parameter. Done also by: `GUI_protocol.run_selected()`
 
  - Now protocol.Run(). This will beging the `protocol`, usually creating the `Robot` and `Worktable`,
- adding `Labwares` and initial `Reactives`. Then it can be stopped to run a CheckList() which can show
- many reactive parameters to be reviewed by the user. After that it continues to run until finishes.
+ adding `Labwares` and initial `Reagents`. Then it can be stopped to run a CheckList() which can show
+ many reagent parameters to be reviewed by the user. After that it continues to run until finishes.
 
  - Depending of the EvoModes added by the protocol, files with the EvoScripts and comments
  will be created normally in the "current" directory.
 
- - Browsing of the resulting labware's and reactive' states will be added.
+ - Browsing of the resulting labware's and reagent' states will be added.
 
 ### Run time of `Pipeline` from creation to finish.
 

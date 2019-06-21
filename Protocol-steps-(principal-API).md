@@ -76,7 +76,7 @@ A human readable comment will be automatically added to the script with the deta
         :param NumSamples       : Priorized   !!!! If true reset the selection
         :param reagent          : Reagent to spread
         :param to_labware_region: Labware in which the destine well are selected
-        :param volume           : if not, volume is set from the default of the source reactive
+        :param volume           : if not, volume is set from the default of the source reagent
         :param optimize         : minimize zigzag of multi pipetting
         :param num_tips         : the number of tips to be used in each cycle of pipetting = all
 
@@ -140,7 +140,7 @@ Warning: modify the selection of wells in both source and target labware to refl
 
         :param from_labware_region  : Labware in which the source wells are located and possibly selected
         :param to_labware_region    : Labware in which the target wells are located and possibly selected
-        :param volume               : if not, volume is set from the default of the source reactive
+        :param volume               : if not, volume is set from the default of the source reagent
         :param using_liquid_class   : LC or tuple (LC to aspirate, LC to dispense)
         :param optimizeFrom         : bool - use from_labware_region.parallelOrder(...) to aspirate
         :param optimizeTo           : bool - use to_labware_region.parallelOrder(...) to aspirate
@@ -214,7 +214,7 @@ Warning: modify the selection of wells in both source and target labware
         :param tipsMask     :
         :param reuse        : Reuse the tips or drop it and take new BEFORE each individual action
         :param drop         : Drops the tips AFTER each individual action,
-                              like after one aspiration and spread of the reactive into various target
+                              like after one aspiration and spread of the reagent into various target
         :param preserve     : puts the tip back into a free place in some rackt of the same type
         :param usePreserved : pick the tips from the preserved
         :param selected_samples:

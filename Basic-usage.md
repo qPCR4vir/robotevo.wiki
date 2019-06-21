@@ -150,7 +150,7 @@ we will have:
             buf_per_sample += buf_mix2_100
     
     
-            # Define the reactives in each labware (Cuvette, eppys, etc.)
+            # Define the reagents in each labware (Cuvette, eppys, etc.)
     
             buffer_reag = Rtv.Reagent("Buffer ",
                                       BufCuvette,
