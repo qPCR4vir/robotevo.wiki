@@ -1,5 +1,6 @@
-temporal (just adapted from my [PhD Thesis](https://epub.ub.uni-greifswald.de/frontdoor/index/index/docId/2175))
+
 #	Programming automation of RNA extraction
+ (adapted from my [PhD Thesis](https://epub.ub.uni-greifswald.de/frontdoor/index/index/docId/2175))
 Usually, prior to proceed to the application of the DNA-hybridization-based technique,
 like RT-qPCR, the viral RNA need to be extracted. We used well established methods and
 commercially available kits based on columns (RNeasy Mini Kit or QIAamp Viral RNA Mini Kit,
@@ -61,6 +62,6 @@ spreading buffers, mixing, washing, incubating, etc. generating a very detailed 
 of low-level instructions for the physical robot in a script to be imported and
 visualized in the TECAN Freedom EVOware software. The obtained script is very long
 but structurally very simple and well commented, which facilitates the visual
-control of each instruction.
+control of each instruction prior to real pipetting.
 
 ![Modules](https://github.com/qPCR4vir/robotevo/blob/master/EvoScriPy/modules.jpg)
