@@ -16,21 +16,7 @@
 - `Protocol._dispensemultiwells(tips, labware)`
 - `Protocol._aspirate_multi_tips(reagent, tips, vol)`
 - `Protocol._multidispense_in_replicas(reagent, [vol])`
-## Worktable and labwares    
- - Worktable
- - Worktable.Location
- - Labware.Type
-   + Specialized types:
-     + DiTiRackType
-     + CuvetteType 
- - Labware.Type.Series
- - Labware
-   + Specialized labwares:
-     + DitiRack
-     + Cuvette
-## Reagents
- - Reagent
- - preMix
+
 ------------------------
 # Protocol steps
 ### Protocol.spread(reagent, to_labware_region)
