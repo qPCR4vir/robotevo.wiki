@@ -61,7 +61,6 @@ including the liquid volume in each well and tip and many other details.
 Let create the classical, in the the world of programming, Hello World! example. 
 It will just shows that message in the screen of the PC controlling the robot and will wait for user confirmation producing a typical sound.
 
-IMPORTANT: replace the `worktable_template_filename` argument with a valid -for your very onw robot- worktable template (`.ewt`) or script (`.esc`).
 By running the script:
 
     from EvoScriPy.protocol_steps import Protocol
@@ -86,6 +85,7 @@ By running the script:
     if __name__ == "__main__":
         HelloWorld().Run()
 
+IMPORTANT: replace the `worktable_template_filename` argument with a valid -for your very onw robot- worktable template (`.ewt`) or script (`.esc`).
 we will have:
 ![](https://github.com/qPCR4vir/robotevo/blob/master/docs/HelloW.png)
 
