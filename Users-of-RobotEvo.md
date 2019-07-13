@@ -12,9 +12,9 @@ Use RobotEvo to generate evoware scripts and load it into evoware, saving correc
 **Expected skills**:
 
 ### - Category D user
-
-**Expected skills**:
+Developer of protocols.
+**Expected skills**: python; RobotEvo APIs; deep understanding of the implemented (bio)chemical protocols
 
 ### - Category E user
-
-**Expected skills**:
+Core developer of RobotEvo.
+**Expected skills**: python; deeper understanding of RobotEvo implementation; know the original API of the programmed robot; understanding of the implemented protocols; testing; git-GitHub.
