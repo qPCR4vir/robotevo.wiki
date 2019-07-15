@@ -16,17 +16,41 @@ These are the functions you will use in "every day" protocol programming. They a
  - [`check_reagent_level(reagent, LiqClass)`](https://github.com/qPCR4vir/robotevo/wiki/Protocol-steps-(principal-API)#protocolcheck_reagent_levelreagent-liqclass)
 
 ### Advanced functions.
-Are you doing some advanced protocol development that cannot be efficiently or clearly expressed using the previous [High level functions](https://github.com/qPCR4vir/robotevo/wiki/Protocol-steps-(principal-API)#high-level-functions)? Then, you may use the following functions. Keep in main that it is now your responsibility to know what robot/protocol "state" are ignored by these new functions. For example, before `aspirate` you will need to mount "by yourself" the tips in the correct position of the used arm, because `aspirate` ignores the higher level [`with tips`](https://github.com/qPCR4vir/robotevo/wiki/Protocol-steps-(principal-API)#with-protocoltipstip_type). But don't worry, **`RobotEvo`** still keeps track of the ("internal") robot state and will throw an error informing you about most logical mistakes (like in the previous example forgetting to mount the tips). In some cases they may be used to construct new high lever functions.
+Are you doing some advanced protocol development that cannot be efficiently or clearly expressed using the previous [High level functions](https://github.com/qPCR4vir/robotevo/wiki/Protocol-steps-(principal-API)#high-level-functions)? Then, you may use the following functions. Keep in main that it is now your responsibility to know what robot/protocol "state" are ignored by these new functions. For example, before `aspirate` you will need to mount "by yourself" the tips in the correct position of the used arm, because `aspirate` ignores the higher level [`with tips`](https://github.com/qPCR4vir/robotevo/wiki/Protocol-steps-(principal-API)#with-protocoltipstip_type). But don't worry, **`RobotEvo`** still keeps track of the ("internal") robot state and will throw errors informing you about most logical mistakes (like in the previous example forgetting to mount the tips). In some cases these functions may be used to construct new high lever functions.
 #### [Atomic functions](https://github.com/qPCR4vir/robotevo/wiki/Protocol-steps-(principal-API)#--atomic-functions):
 These are functions aimed to isolate what a physical robot would make at once: pick some tips, aspirate some liquid, etc. They are simple to understand, but are harder to use in "every day" protocol programming. They may be a great tool to set up your robot and to get an initial familiarization with all the system. 
 - [`aspirate(arm, tips, volume, from_wells)`](https://github.com/qPCR4vir/robotevo/wiki/Protocol-steps-(principal-API)#protocolaspiratearm-tips-volume-from_wells)
-#### [Other low level functions:](https://github.com/qPCR4vir/robotevo/wiki/Protocol-steps-(principal-API)#--other-low-level-functions-1)
+#### [Other low level functions:](https://github.com/qPCR4vir/robotevo/wiki/Protocol-steps-(principal-API)#--other-low-level-functions)
 - [`_dispensemultiwells(tips, labware)`](https://github.com/qPCR4vir/robotevo/wiki/Protocol-steps-(principal-API)#protocol_dispensemultiwellstips-labware)
 - [`_aspirate_multi_tips(reagent, tips, vol)`](https://github.com/qPCR4vir/robotevo/wiki/Protocol-steps-(principal-API)#protocol_aspirate_multi_tipsreagent-tips-vol)
 - [`_multidispense_in_replicas(reagent, [vol])`](https://github.com/qPCR4vir/robotevo/wiki/Protocol-steps-(principal-API)#protocol_dispensemultiwellstips-labware)
 
 ------------------------
 # Protocol steps
+
+### with Protocol.tips(tip_type)
+
+    @contextmanager
+    def tips(self,  tipsMask    = None, tip_type     = None,
+                    reuse       = None, drop         = None,
+                    preserve    = None, usePreserved = None,  selected_samples   = None,
+                    allow_air   = None, drop_first   = False, drop_last          = False   ):
+        '''
+
+        :param tipsMask     :
+        :param reuse        : Reuse the tips or drop it and take new BEFORE each individual action
+        :param drop         : Drops the tips AFTER each individual action,
+                              like after one aspiration and spread of the reagent into various target
+        :param preserve     : puts the tip back into a free place in some rackt of the same type
+        :param usePreserved : pick the tips from the preserved
+        :param selected_samples:
+        :param allow_air    :
+        :param drop_first   : Reuse the tips or drop it and take new once BEFORE the whole action
+        :param drop_last    : Drops the tips at THE END of the whole action
+        :return:
+        '''
+
+
 ### Protocol.spread(reagent, to_labware_region)
 
     def spread(self,
@@ -195,27 +219,6 @@ A human readable comment will be automatically added to the script with the deta
 
 Warning: modify the selection of wells in both source and target labware
 
-### with Protocol.tips(tip_type)
-
-    @contextmanager
-    def tips(self,  tipsMask    = None, tip_type     = None,
-                    reuse       = None, drop         = None,
-                    preserve    = None, usePreserved = None,  selected_samples   = None,
-                    allow_air   = None, drop_first   = False, drop_last          = False   ):
-        '''
-
-        :param tipsMask     :
-        :param reuse        : Reuse the tips or drop it and take new BEFORE each individual action
-        :param drop         : Drops the tips AFTER each individual action,
-                              like after one aspiration and spread of the reagent into various target
-        :param preserve     : puts the tip back into a free place in some rackt of the same type
-        :param usePreserved : pick the tips from the preserved
-        :param selected_samples:
-        :param allow_air    :
-        :param drop_first   : Reuse the tips or drop it and take new once BEFORE the whole action
-        :param drop_last    : Drops the tips at THE END of the whole action
-        :return:
-        '''
 ### Protocol.getTips(TIP_MASK, tip_type, selected_samples) 
     def getTips(self, TIP_MASK         = -1, 
                       tip_type         = None, 
