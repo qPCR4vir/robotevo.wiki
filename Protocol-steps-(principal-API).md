@@ -1,5 +1,5 @@
 ## [Principal API: Protocol steps](https://github.com/qPCR4vir/robotevo/wiki/Protocol-steps-%28principal-API%29/)
-All of them are member functions of the base `class Protocol`, from which all user protocols are derived.
+All these functions are member of the base `class Protocol`, from which all user protocols are derived.
 ### High level functions:
 These are the functions you will use in "every day" protocol programming.
  - [`with tips(tip_type)`](https://github.com/qPCR4vir/robotevo/wiki/Protocol-steps-(principal-API)#with-protocoltipstip_type)
