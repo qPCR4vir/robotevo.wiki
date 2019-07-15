@@ -258,7 +258,8 @@ Use the given liquid class or the reagent default.
         :param reagent:
         :param LiqClass:
 
-#### Atomic functions:
+### Advanced functions.
+#### - Atomic functions:
 #### Protocol.aspirate(arm, tips, volume, from_wells)
     def aspirate(self,   arm        : Rbt.Arm           = None,
                          TIP_MASK   : int               = None,
@@ -269,12 +270,12 @@ Atomic operation. Use arm (pipette) with masked (selected) tips to aspirate volu
 
     :param arm:         Uses the default Arm (pipette) if None
     :param TIP_MASK:    Binary flag to select what tips to use in a multichannel pipette arm.
-                        If None all tips are used. (see Robot.tipMask[index] and Robot.tipsMask[index])
+                        If None, all tips are used. (see Robot.tipMask[index] and Robot.tipsMask[index])
     :param volume:      one (the same) for each tip or a list specifying the volume for each tip.
     :param from_wells:  list of wells to aspirate from.
     :param liq_class:   the name of the Liquid class, as it appears in your own EVOware database.
 
-#### Other low level functions:
+#### - Other low level functions:
 #### Protocol._aspirate_multi_tips(reagent, tips, vol)
  
     def _aspirate_multi_tips(self, reagent  : Rtv.Reagent,
