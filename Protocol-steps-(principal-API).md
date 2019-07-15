@@ -19,9 +19,9 @@ These are the functions you will use in "every day" protocol programming. They a
 Are you doing some advanced protocol development that cannot be efficiently or clearly expressed using the previous [High level functions](https://github.com/qPCR4vir/robotevo/wiki/Protocol-steps-(principal-API)#high-level-functions)? Then, you may use the following functions. Keep in main that it is now your responsibility to know what robot/protocol "state" are ignored by these new functions. For example, before `aspirate` you will need to mount "by yourself" the tips in the correct position of the used arm, because `aspirate` ignores the higher level [`with tips`](https://github.com/qPCR4vir/robotevo/wiki/Protocol-steps-(principal-API)#with-protocoltipstip_type). But don't worry, **`RobotEvo`** still keeps track of the ("internal") robot state and will throw an error informing you about most logical mistakes (like in the previous example forgetting to mount the tips).
 #### [Atomic functions](https://github.com/qPCR4vir/robotevo/wiki/Protocol-steps-(principal-API)#atomic-functions-1):
 These are functions aimed to isolate what a physical robot would make at once: pick some tips, aspirate some liquid, etc. They are simple to understand, but are harder to use in "every day" protocol programming. They may be a great tool to set up your robot and to get an initial familiarization with all the system. 
-- `aspirate(arm, tips, volume, from_wells)`
+- [`aspirate(arm, tips, volume, from_wells)`](https://github.com/qPCR4vir/robotevo/wiki/Protocol-steps-(principal-API)#protocolaspiratearm-tips-volume-from_wells)
 #### [Other low level functions:](https://github.com/qPCR4vir/robotevo/wiki/Protocol-steps-(principal-API)#other-low-level-functions-1)
-- `_dispensemultiwells(tips, labware)`
+- [`_dispensemultiwells(tips, labware)`](https://github.com/qPCR4vir/robotevo/wiki/Protocol-steps-(principal-API)#protocol_dispensemultiwellstips-labware)
 - `_aspirate_multi_tips(reagent, tips, vol)`
 - `_multidispense_in_replicas(reagent, [vol])`
 
