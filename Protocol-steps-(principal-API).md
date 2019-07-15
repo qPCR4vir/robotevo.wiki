@@ -3,7 +3,7 @@ All these functions are member of the base `class Protocol`, from which all user
 ### High level functions:
 These are the functions you will use in "every day" protocol programming. They allow you to specify the kind of tips to use and them command the operations you need on your reagents, samples, reactions, etc., almost directly as it states in the steps of your "hand written" original laboratory protocol.
  - [`with tips(tip_type)`](https://github.com/qPCR4vir/robotevo/wiki/Protocol-steps-(principal-API)#with-protocoltipstip_type)
- - [`spread(reagent, to_labware_region)`](https://github.com/qPCR4vir/robotevo/wiki/Protocol-steps-(principal-API)#protocolspreadreagent-to_labware_region)
+ - [`distribute(reagent, to_labware_region)`](https://github.com/qPCR4vir/robotevo/wiki/Protocol-steps-(principal-API)#protocoldistributereagent-to_labware_region)
  - [`transfer(from_labware_region, to_labware_region)`](https://github.com/qPCR4vir/robotevo/wiki/Protocol-steps-(principal-API)#protocoltransferfrom_labware_region-to_labware_region)
  - [`mix(in_labware_region, using_liquid_class, volume)`](https://github.com/qPCR4vir/robotevo/wiki/Protocol-steps-(principal-API)#protocolmixin_labware_region-using_liquid_class-volume)
  - [`mix_reagent(reagent, cycles, vol_perc)`](https://github.com/qPCR4vir/robotevo/wiki/Protocol-steps-(principal-API)#protocolmix_reagentreagent-cycles-vol_perc)
@@ -40,7 +40,7 @@ These are functions aimed to isolate what a physical robot would make at once: p
         :param tipsMask     :
         :param reuse        : Reuse the tips or drop it and take new BEFORE each individual action
         :param drop         : Drops the tips AFTER each individual action,
-                              like after one aspiration and spread of the reagent into various target
+                              like after one aspiration and distribute of the reagent into various target
         :param preserve     : puts the tip back into a free place in some rackt of the same type
         :param usePreserved : pick the tips from the preserved
         :param selected_samples:
@@ -51,9 +51,9 @@ These are functions aimed to isolate what a physical robot would make at once: p
         '''
 
 
-### Protocol.spread(reagent, to_labware_region)
+### Protocol.distribute(reagent, to_labware_region)
 
-    def spread(self,
+    def distribute(self,
                volume            : float        = None,
                reagent           : Rtv.Reagent  = None,
                to_labware_region : Lab.Labware  = None,
@@ -63,11 +63,11 @@ These are functions aimed to isolate what a physical robot would make at once: p
                TIP_MASK          : int          = None,
                num_tips          : int          = None):
   
-To spread a reagent into some wells.
+To distribute a reagent into some wells.
         This is a high level function with works with the concept of "reagent". This a a concept introduced by
         RobotEvo that don't exist in EVOware and other similar software. It encapsulated the name, wells occupied by
         each of the aliquots of the reagent, the volume corresponding to one sample (if any) and the current volume
-        in each aliquot. This function can use multiple of those aliquots to spread the reagent to the target
+        in each aliquot. This function can use multiple of those aliquots to distribute the reagent to the target
         wells using multiple tips (the maximum will be used if `num_tips` is not set).
         
 By default a number of wells equal to the number of samples set in the protocol will be auto selected in the
@@ -91,7 +91,7 @@ The same volume will be transfer to each well. It will be dispensed in only one 
 A human readable comment will be automatically added to the script with the details of this operation.
 
         :param NumSamples       : Priorized   !!!! If true reset the selection
-        :param reagent          : Reagent to spread
+        :param reagent          : Reagent to distribute
         :param to_labware_region: Labware in which the destine well are selected
         :param volume           : if not, volume is set from the default of the source reagent
         :param optimize         : minimize zigzag of multi pipetting

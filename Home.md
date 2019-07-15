@@ -44,7 +44,7 @@ extraction.  The layers of the implementation are: a parser and a generator
   [Robot](https://github.com/qPCR4vir/robotevo/blob/master/EvoScriPy/Robot.py) –
   this is a **_novel_** functionality impossible to achieve with the original
   software); low level pipetting instructions (like aspirate a specific liquid
-  volume from a given vial into a tip); a higher level command set (like spread
+  volume from a given vial into a tip); a higher level command set (like distribute
   some reagent into each sample, in module
   [protocol steps](https://github.com/qPCR4vir/robotevo/blob/master/EvoScriPy/protocol_steps.py))
   to directly program high-level, more realistic protocol scripts including a
@@ -58,7 +58,7 @@ of used labwares and reagents are declared first. Immediately an automatically
 generated check-list is presented to the human operator (a graphic user interface –
 from module GUI). After a possible adjustment of the predefined parameters (without
 any programming) the program go through a few high-level-defined protocol steps of
-spreading buffers, mixing, washing, incubating, etc. generating a very detailed set
+distributeing buffers, mixing, washing, incubating, etc. generating a very detailed set
 of low-level instructions for the physical robot in a script to be imported and
 visualized in the TECAN Freedom EVOware software. The obtained script is very long
 but structurally very simple and well commented, which facilitates the visual
