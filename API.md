@@ -1,22 +1,10 @@
-## [Pincipal API: Protocol steps](https://github.com/qPCR4vir/robotevo/wiki/Protocol-steps-%28principal-API%29/)
-### High level functions:
- - [`Protocol.distribute(reagent, to_labware_region)`](https://github.com/qPCR4vir/robotevo/wiki/Protocol-steps-(principal-API)#protocoldistributereagent-to_labware_region)
- - [`Protocol.transfer(from_labware_region, to_labware_region)`](https://github.com/qPCR4vir/robotevo/wiki/Protocol-steps-(principal-API)#protocoltransferfrom_labware_region-to_labware_region)
- - [`Protocol.mix(in_labware_region, using_liquid_class, volume)`](https://github.com/qPCR4vir/robotevo/wiki/Protocol-steps-(principal-API)#protocolmixin_labware_region-using_liquid_class-volume)
- - [`Protocol.mix_reagent(reagent, cycles, vol_perc)`](https://github.com/qPCR4vir/robotevo/wiki/Protocol-steps-(principal-API)#protocolmix_reagentreagent-cycles-vol_perc)
- - [`Protocol.waste(from_labware_region)`](https://github.com/qPCR4vir/robotevo/wiki/Protocol-steps-(principal-API)#protocolwastefrom_labware_region)
- - [`Protocol.makePreMix(preMix)`](https://github.com/qPCR4vir/robotevo/wiki/Protocol-steps-(principal-API)#protocolmakepremixpremix)
- - [`with Protocol.tips(tip_type)`](https://github.com/qPCR4vir/robotevo/wiki/Protocol-steps-(principal-API)#with-protocoltipstip_type)
- - [`Protocol.getTips(TIP_MASK, tip_type, selected_samples)`](https://github.com/qPCR4vir/robotevo/wiki/Protocol-steps-(principal-API)#protocolgettipstip_mask-tip_type-selected_samples)
- - [`Protocol.dropTips(TIP_MASK)`](https://github.com/qPCR4vir/robotevo/wiki/Protocol-steps-(principal-API)#protocoldroptipstip_mask)
- - [`Protocol.go_first_pos(first_tip)`](https://github.com/qPCR4vir/robotevo/wiki/Protocol-steps-(principal-API)#protocolgo_first_posfirst_tip)
- - [`Protocol.check_reagents_levels()`](https://github.com/qPCR4vir/robotevo/wiki/Protocol-steps-(principal-API)#protocolcheck_reagents_levels)
- - [`Protocol.check_reagent_level(reagent, LiqClass)`](https://github.com/qPCR4vir/robotevo/wiki/Protocol-steps-(principal-API)#protocolcheck_reagent_levelreagent-liqclass)
+## [Reagents](https://github.com/qPCR4vir/robotevo/wiki/Reagents#reagents)
+A `Reagent` is a fundamental concept in RobotEvo programming. It makes possible to define a protocol in a natural way, matching what a normal laboratory's protocol indicates.
+Defines a named homogeneous liquid solution, the wells it occupy, the initial amount needed to run the protocol (auto calculated), and how much is needed per sample, if applicable. It is also used to define samples, intermediate reactions and products. It makes possible a robust tracking of all actions and a logical error detection, while significantly simplifying the  programming of non trivial protocols.
+ - Reagent
+ - preMix
 
-### [Low level functions:](https://github.com/qPCR4vir/robotevo/wiki/Protocol-steps-(principal-API)#low-level-functions-1)
-- `Protocol._dispensemultiwells(tips, labware)`
-- `Protocol._aspirate_multi_tips(reagent, tips, vol)`
-- `Protocol._multidispense_in_replicas(reagent, [vol])`
+
 ## Worktable and labwares    
  - Worktable
  - Worktable.Location
@@ -29,6 +17,19 @@
    + Specialized labwares:
      + DitiRack
      + Cuvette
-## Reagents
- - Reagent
- - preMix
+
+## [Principal API: Protocol steps](https://github.com/qPCR4vir/robotevo/wiki/Protocol-steps-%28principal-API%29/)
+All these functions are member of the base `class Protocol`, from which all user protocols are derived.
+
+### [High level functions](https://github.com/qPCR4vir/robotevo/wiki/Protocol-steps-(principal-API)#high-level-functions):
+These are the functions you will use in "every day" protocol programming. They allow you to specify the kind of tips to use and them command the operations you need on your reagents, samples, reactions, etc., almost directly as it states in the steps of your "hand written" original laboratory protocol.
+
+### [Low level functions:](https://github.com/qPCR4vir/robotevo/wiki/Protocol-steps-(principal-API)#low-level-functions-1)
+
+### Advanced functions.
+Are you doing some advanced protocol development that cannot be efficiently or clearly expressed using the previous [High level functions](https://github.com/qPCR4vir/robotevo/wiki/Protocol-steps-(principal-API)#high-level-functions)? Then, you may use the following functions. Keep in mind that it is now your responsibility to know what robot/protocol "state" are ignored by these new functions. For example, before `aspirate` you will need to mount "by yourself" the tips in the correct position of the used arm, because `aspirate` ignores the higher level [`with tips`](https://github.com/qPCR4vir/robotevo/wiki/Protocol-steps-(principal-API)#with-protocoltipstip_type). But don't worry, **`RobotEvo`** still keeps track of the ("internal") robot state and will throw errors informing you about most logical mistakes (like in the previous example forgetting to mount the tips). In some cases these functions may be used to construct new high lever functions.
+
+#### [Atomic functions](https://github.com/qPCR4vir/robotevo/wiki/Protocol-steps-(principal-API)#--atomic-functions):
+These are functions aimed to isolate what a physical robot would make at once: pick some tips, aspirate some liquid, etc. They are simple to understand, but are harder to use in "every day" protocol programming. They may be a great tool to set up your robot and to get an initial familiarization with all the system. 
+
+#### [Other low level functions:](https://github.com/qPCR4vir/robotevo/wiki/Protocol-steps-(principal-API)#--other-low-level-functions)
