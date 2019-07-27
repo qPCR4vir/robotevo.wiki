@@ -36,17 +36,16 @@ and will remember (in a sort of `map`) all the labware present in the worktable,
 
 It will also initialize some other characteristics of the used robot (not present in the worktable file) like number of tips in the LiHa, etc. 
 
-Additionally it will set the desired EvoMode: what kind of output we want to produce 
-- normally an evoware script (his generated script will include again all the information for the worktable), 
+Additionally it will set the desired EvoMode: what kind of output we want to produce - normally an evoware script (his generated script will include again all the information for the worktable), 
 but also a human readable protocol, etc.
 
-By running `.Run()` we "create" or "get" from the parsed worktable file labware, like multiplate, 
+By running `.Run()` we "create" or "get", from the parsed worktable file, labwares, like multiplates, 
 tube racks, etc, and "create" the reagents defined there in the script, including location in the worktable, volume, etc. 
 This make possible for the "internal iRobot" to model or track the content of each well, 
-and to detect (and report) potential errors in the protocol.
+and to detect (and report) potential logical errors in the protocol.
 
-If at this point the protocol include a call to `.cehcklist()` and a GUI was previosly created 
-a new GUI will be automatically generated to show all the details of the defined reagents 
+If at this point the protocol include a call to `.cehcklist()` instructions will be generated to inform to the human robot-operator **at run time**, the positions and initial quantity of all reagents he need to make sure are in place. If a GUI is in use and was previosly created 
+a new sub-GUI will be automatically generated to show all the details of the defined reagents 
 making possible to change some properties without modifying programmatically the protocol. 
 
 A typical protocol will use the high level instructions inherited from `protocol_steps`, 
@@ -85,8 +84,9 @@ By running the script:
     if __name__ == "__main__":
         HelloWorld().Run()
 
-IMPORTANT: replace the `worktable_template_filename` argument with a valid -for your very onw robot- worktable template (`.ewt`) or script (`.esc`).
-we will have:
+[IMPORTANT: replace the `worktable_template_filename` argument with a valid -for your very onw robot- worktable template (`.ewt`) or script (`.esc`).]
+
+we will have some files (currently 4) generated with names following the pattern of the `output_filename` constructor argument: in particular '../current/tests/hello_world.esc' will contain a new evoware script you can load into the Freedom evoware editor. After you agree to use the script with an still unvalidated check-summe you will see it just contain an instruction for a simple user promt. By using evoware to run this script you will get:
 ![](https://github.com/qPCR4vir/robotevo/blob/master/docs/HelloW.png)
 
 ## How to modify an existing protocol?
