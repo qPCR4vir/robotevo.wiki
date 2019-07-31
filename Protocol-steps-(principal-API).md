@@ -322,14 +322,17 @@ Atomic operation. Use arm (pipette) with masked (selected) tips to aspirate volu
         :param liq_class: the name of the Liquid class, as it appears in your own EVOware database.
                           instr.def_liquidClass if None
 
-#### Protocol.dispense(arm, tips, volume, from_wells)
-    def dispense(self, arm        : robot.Arm           = None,
+#### Protocol.dispense(arm, tips, volume, to_wells)
+
+    def dispense(self, 
+                 arm        : robot.Arm         = None,
                  TIP_MASK   : int               = None,
                  volume     : (float, list)     = None,
                  to_wells   : [lab.Well]        = None,
                  liq_class  : str               = None):
 
 Atomic operation. Use arm (pipette) with masked (selected) tips to dispense volume to wells.
+
         :param arm:      Uses the default Arm (pipette) if None
         :param TIP_MASK: Binary flag bit-coded (tip1=1, tip8=128) selects tips to use in a multichannel pipette arm.
                          If None all tips are used. (see Robot.tipMask[index] and Robot.tipsMask[index])
@@ -337,6 +340,7 @@ Atomic operation. Use arm (pipette) with masked (selected) tips to dispense volu
         :param to_wells: list of wells to aspirate from.
         :param liq_class: the name of the Liquid class, as it appears in your own EVOware database.
                           instr.def_liquidClass if None
+
 #### todo:
     def atomic_mix(self):       # todo
         pass
