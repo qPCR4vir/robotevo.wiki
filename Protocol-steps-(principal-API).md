@@ -22,7 +22,7 @@ These are functions aimed to isolate what a physical robot would make at once: p
 - [`pick_up_tip(tips, tip_type, arm)`](https://github.com/qPCR4vir/robotevo/wiki/Protocol-steps-(principal-API)#protocolpick_up_tiptips-tip_type-arm)
 - [`drop_tip(tips, arm)`](https://github.com/qPCR4vir/robotevo/wiki/Protocol-steps-(principal-API)#protocoldrop_tiptips-arm)
 - [`aspirate(arm, tips, volume, from_wells)`](https://github.com/qPCR4vir/robotevo/wiki/Protocol-steps-(principal-API)#protocolaspiratearm-tips-volume-from_wells)
-- [`dispense(arm, tips, volume, to_wells)`](https://github.com/qPCR4vir/robotevo/wiki/Protocol-steps-(principal-API)#protocoldispensearm-tips-volume-from_wells)
+- [`dispense(arm, tips, volume, to_wells)`](https://github.com/qPCR4vir/robotevo/wiki/Protocol-steps-(principal-API)#protocoldispensearm-tips-volume-to_wells)
 #### [Other low level functions:](https://github.com/qPCR4vir/robotevo/wiki/Protocol-steps-(principal-API)#--other-low-level-functions)
 - [`_dispensemultiwells(tips, labware)`](https://github.com/qPCR4vir/robotevo/wiki/Protocol-steps-(principal-API)#protocol_dispensemultiwellstips-labware)
 - [`_aspirate_multi_tips(reagent, tips, vol)`](https://github.com/qPCR4vir/robotevo/wiki/Protocol-steps-(principal-API)#protocol_aspirate_multi_tipsreagent-tips-vol)
@@ -294,7 +294,7 @@ Atomic operation. Get new tips. It take a labware type or name instead of the la
 
     def drop_tip(self,  TIP_MASK    : int         = None,
                         DITI_waste  : lab.Labware = None,
-                        arm         : robot.Arm     = None,
+                        arm         : robot.Arm   = None,
                         AirgapVolume: float       = 0,
                         AirgapSpeed : int         = None):
 
