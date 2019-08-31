@@ -1,4 +1,4 @@
-(deprecated: moving to https://robotevo.readthedocs.io/)
+(deprecated: moving to https://robotevo.readthedocs.io/en/latest/Home.html)
 #	Programming automation of RNA extraction
  (adapted from my [PhD Thesis](https://epub.ub.uni-greifswald.de/frontdoor/index/index/docId/2175))
 Usually, prior to proceed to the application of the DNA-hybridization-based technique,
