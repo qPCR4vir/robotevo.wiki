@@ -1,3 +1,5 @@
+(deprecated, see: [robotevo.readthedocs: Users of RobotEvo](https://robotevo.readthedocs.io/en/latest/Users-of-RobotEvo.html))
+
 To help understand what are the expected user cases we will classify potential users in categories. For each we will then try to describe needed skills, adventages of using RobotEvo, basic usage and tips.
 ### - Category A user
 This is the basic user for which RobotEvo was writen and for which all the other Categories-Users work.
