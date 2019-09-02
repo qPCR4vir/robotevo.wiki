@@ -1,5 +1,5 @@
 ## [Home](https://github.com/qPCR4vir/robotevo/wiki)
-## [Users of RobotEvo](https://github.com/qPCR4vir/robotevo/wiki/Users-of-RobotEvo)
+## [Users of RobotEvo](https://robotevo.readthedocs.io/en/latest/Users-of-RobotEvo.html)
 ## [Basic usage](https://github.com/qPCR4vir/robotevo/wiki/Basic-usage)
 ## [Visual validation](https://github.com/qPCR4vir/robotevo/wiki/Visual-validation)
 ## [API](https://github.com/qPCR4vir/robotevo/wiki/API):
